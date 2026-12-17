@@ -1,8 +1,9 @@
-# 🧪 Selenium Assignment: Dynamic Controls Automation
+# 🧪 Module 07: UI Automation with Selenium WebDriver (Dynamic Controls)
 
 > **Course:** AI-Driven Software Quality Assurance (Manual & Automation Testing) — Module 07  
 > **Target Application:** [The Internet — Dynamic Controls](https://the-internet.herokuapp.com/dynamic_controls)  
 > **Tech Stack:** Node.js (`v24.14.0`), JavaScript (CommonJS), Selenium WebDriver (`^4.51.0`), Mocha (`^12.0.3`)  
+> **Course Portfolio Repo:** [Shariar-Ahamed/ai-driven-sqa-manual-and-automation-testing](https://github.com/Shariar-Ahamed/ai-driven-sqa-manual-and-automation-testing)
 
 ---
 
@@ -10,16 +11,16 @@
 
 ![Both Selenium Tests Passing in Terminal](./assets/07-npm-test-passing-terminal.png)
 
-> **Result:** `2 passing (19s)` — Both tests executed against freshly opened Chrome browser sessions using explicit waits only.
+> **Result:** `2 passing (19s)` — Both tests executed against freshly opened Chrome browser sessions using explicit waits only (`WAIT_TIMEOUT = 10000`, zero `driver.sleep()` calls).
 
 ---
 
 ## 📋 Automated Test Cases & Assertions
 
-| Test # | Test Case Name | Automated Steps & Assertions | Explicit Wait Strategy |
-| :---: | :--- | :--- | :--- |
-| **Test 1** | **Remove the Checkbox** | Locate `#checkbox`, click `Remove`, wait for DOM removal, verify `"It's gone!"` message appears, and assert checkbox count is `0`. | `until.stalenessOf`, `until.elementLocated`, `until.elementIsVisible` |
-| **Test 2** | **Enable the Text Field** | Assert input starts disabled (`false`), click `Enable`, wait until enabled, type `Shariar Ahamed Ripon`, verify input value matches, and assert `"It's enabled!"` appears. | `until.elementIsEnabled`, `until.elementLocated` |
+| Test # | Test Case Name | Automated Steps & Assertions | Explicit Wait Strategy | Result |
+| :---: | :--- | :--- | :--- | :---: |
+| **Test 1** | **Remove the Checkbox** | • Locate `#checkbox` & click `Remove`<br/>• Wait for DOM removal<br/>• Verify `"It's gone!"` message appears<br/>• Assert checkbox count equals `0` | `until.stalenessOf`, `until.elementLocated`, `until.elementIsVisible` | ✅ Passed (`3209ms`) |
+| **Test 2** | **Enable the Text Field** | • Assert input starts disabled (`false`)<br/>• Click `Enable` & wait until enabled<br/>• Type `Shariar Ahamed Ripon` & verify input value<br/>• Assert `"It's enabled!"` appears | `until.elementIsEnabled`, `until.elementLocated` | ✅ Passed (`3337ms`) |
 
 ### ✅ Assignment Rules Compliance
 - **Explicit Waits Only:** Every asynchronous state transition uses `driver.wait(...)` with `until.*` conditions (`WAIT_TIMEOUT = 10000`).
@@ -32,36 +33,36 @@
 ## 📂 Project Structure
 
 ```text
-selenium-dynamic-controls-assignment/
+module-7-selenium-dynamic-controls-assignment/
 ├── assets/                                  # Setup & execution screenshot proofs
-│   ├── 01-npm-project-init.png
-│   ├── 02-install-selenium-and-mocha.png
-│   ├── 03-create-gitignore.png
-│   ├── 04-mocha-test-script-config.png
-│   ├── 05-test1-remove-checkbox-loading.png
-│   ├── 06-test2-enable-input-loading.png
-│   └── 07-npm-test-passing-terminal.png
+│   ├── 01-npm-project-init.png              # Node.js project initialization
+│   ├── 02-install-selenium-and-mocha.png    # selenium-webdriver & mocha install
+│   ├── 03-create-gitignore.png              # .gitignore excluding node_modules/
+│   ├── 04-mocha-test-script-config.png      # package.json Mocha --timeout 30000 config
+│   ├── 05-test1-remove-checkbox-loading.png # Test 1: Chrome Remove checkbox loading state
+│   ├── 06-test2-enable-input-loading.png    # Test 2: Chrome Enable input loading state
+│   └── 07-npm-test-passing-terminal.png     # Final terminal output (2 passing in 19s)
 ├── test/
 │   └── dynamicControls.test.js              # Mocha + Selenium WebDriver test suite
 ├── .gitignore                               # Excludes node_modules/ & local artifacts
 ├── package.json                             # Dependencies & Mocha test runner script
 ├── package-lock.json                        # Locked dependency tree
-└── README.md                                # Project documentation & passing output
+└── README.md                                # Documentation, assertions & passing proof
 ```
 
 ---
 
-## 🛠️ Setup & Execution Instructions
+## 🛠️ How to Clone & Run Locally
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Shariar-Ahamed/selenium-dynamic-controls-assignment.git
-cd selenium-dynamic-controls-assignment
+git clone https://github.com/Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment.git
+cd module-7-selenium-dynamic-controls-assignment
 
 # 2. Install dependencies
 npm install
 
-# 3. Run the automated Selenium test suite
+# 3. Execute the automated Selenium test suite
 npm test
 ```
 
@@ -69,9 +70,9 @@ npm test
 
 ## 📊 Submission Deliverables Checklist
 
-| # | Deliverable | Description | Status |
+| # | Deliverable | File / Proof | Status |
 | :---: | :--- | :--- | :---: |
-| 1 | **Public GitHub Repo** | [`Shariar-Ahamed/selenium-dynamic-controls-assignment`](https://github.com/Shariar-Ahamed/selenium-dynamic-controls-assignment) | ✅ Completed |
+| 1 | **Public GitHub Repo** | [`Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment`](https://github.com/Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment) | ✅ Completed |
 | 2 | **Test Code** | [`test/dynamicControls.test.js`](./test/dynamicControls.test.js) using explicit waits & fresh pages | ✅ Completed |
 | 3 | **`.gitignore`** | [`.gitignore`](./.gitignore) excluding `node_modules/` | ✅ Completed |
 | 4 | **`README.md` & Screenshot** | Terminal screenshot [`07-npm-test-passing-terminal.png`](./assets/07-npm-test-passing-terminal.png) (`2 passing`) + [All Assets](./assets/) | ✅ Completed |
@@ -91,7 +92,7 @@ npm test
 | **07** | Final Terminal Output Showing Both Tests Passing (`2 passing`) | [`07-npm-test-passing-terminal.png`](./assets/07-npm-test-passing-terminal.png) |
 
 <details>
-<summary>🖼️ Expand Inline Preview of Setup & Browser Execution Screenshots (01–06)</summary>
+<summary>🖼️ Expand Inline Preview Gallery (Steps 01–07)</summary>
 
 1. **Node.js Project Initialization (`npm init -y`):**  
    [![NPM Project Init](./assets/01-npm-project-init.png)](./assets/01-npm-project-init.png)
@@ -111,6 +112,9 @@ npm test
 6. **Test 2 — Automated Text Field Enablement in Fresh Chrome Session:**  
    [![Test 2 Enable Input Loading](./assets/06-test2-enable-input-loading.png)](./assets/06-test2-enable-input-loading.png)
 
+7. **Final Terminal Output (`2 passing`):**  
+   [![Terminal Output Passing](./assets/07-npm-test-passing-terminal.png)](./assets/07-npm-test-passing-terminal.png)
+
 </details>
 
 ---
@@ -120,3 +124,4 @@ npm test
 - **Author:** Shariar Ahamed Ripon
 - **Portfolio:** [www.shariarahamed.com](https://www.shariarahamed.com/)
 - **GitHub:** [@Shariar-Ahamed](https://github.com/Shariar-Ahamed)
+- **Course Repository:** [ai-driven-sqa-manual-and-automation-testing](https://github.com/Shariar-Ahamed/ai-driven-sqa-manual-and-automation-testing)

@@ -1,23 +1,23 @@
 {
-  "name": "selenium-dynamic-controls-assignment",
+  "name": "module-7-selenium-dynamic-controls-assignment",
   "version": "1.0.0",
-  "description": "",
+  "description": "Module 07 Selenium WebDriver & Mocha UI automation assignment targeting Dynamic Controls with explicit waits.",
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 30000"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shariar-Ahamed/selenium-dynamic-controls-assignment.git"
+    "url": "git+https://github.com/Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment.git"
   },
   "keywords": [],
   "author": "Shariar Ahamed Ripon <https://www.shariarahamed.com/>",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Shariar-Ahamed/selenium-dynamic-controls-assignment/issues"
+    "url": "https://github.com/Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment/issues"
   },
-  "homepage": "https://github.com/Shariar-Ahamed/selenium-dynamic-controls-assignment#readme",
+  "homepage": "https://github.com/Shariar-Ahamed/module-7-selenium-dynamic-controls-assignment#readme",
   "dependencies": {
     "selenium-webdriver": "^4.51.0"
   },
